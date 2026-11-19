@@ -96,7 +96,7 @@
     end
 ''
 + (let
-    jj_log = args: "jj log --no-graph --color=always -r @ -T ${args} 2> /dev/null";
+    jj_log = args: "jj log --no-integrate-operation --no-graph -r @ ${args} 2> /dev/null";
     bold = "set_color --bold";
     dim = "set_color --dim";
     normal = "set_color normal";
@@ -107,14 +107,14 @@ in ''
             return 0
         end
 
-        set conflict (${jj_log "'stringify(conflict)'"})
-        set change_id (${jj_log "'format_short_id(change_id)'"})
-        set bookmarks_tags (${jj_log "'bookmarks ++ tags' -r @-::@"})
-        set modified (${jj_log "'diff.files().filter(|f| f.status() == \"modified\").len()'"})
-        set added (${jj_log "'diff.files().filter(|f| f.status() == \"added\").len()'"})
-        set removed (${jj_log "'diff.files().filter(|f| f.status() == \"removed\").len()'"})
-        set copied (${jj_log "'diff.files().filter(|f| f.status() == \"copied\").len()'"})
-        set renamed (${jj_log "'diff.files().filter(|f| f.status() == \"renamed\").len()'"})
+        set conflict (${jj_log "-T 'stringify(conflict)'"})
+        set change_id (${jj_log "-T 'format_short_id(change_id)' --color=always"})
+        set bookmarks_tags (${jj_log "-T 'bookmarks ++ tags' --color=always -r @-::@"})
+        set modified (${jj_log "-T 'diff.files().filter(|f| f.status() == \"modified\").len()'"})
+        set added (${jj_log "-T 'diff.files().filter(|f| f.status() == \"added\").len()'"})
+        set removed (${jj_log "-T 'diff.files().filter(|f| f.status() == \"removed\").len()'"})
+        set copied (${jj_log "-T 'diff.files().filter(|f| f.status() == \"copied\").len()'"})
+        set renamed (${jj_log "-T 'diff.files().filter(|f| f.status() == \"renamed\").len()'"})
 
         _tide_print_item jj $tide_jj_icon' ' (
             test $conflict = "true"
