@@ -45,7 +45,9 @@
             nixos-core.rebuild
 
             bat
+            chafa
             eza
+            file
             htop
             nix-output-monitor
             unzip

@@ -21,7 +21,6 @@
                 enable = true;
 
                 shellAliases = {
-                    cat = "bat";
                     ls = "eza -l";
                     la = "eza -la";
                     laa = "eza -laa";
@@ -30,9 +29,19 @@
                 shellInit = import ./tide.nix;
 
                 interactiveShellInit = ''
+                    set fish_greeting
+
                     functions --erase l ll
 
-                    set fish_greeting
+                    function cat --wraps bat
+                        if test (count $argv) -gt 0
+                            and path is -f -- $argv
+                            and not string match -qv 'image/*' (file --brief --mime-type -- $argv)
+                            chafa -- $argv
+                        else
+                            bat $argv
+                        end
+                    end
 
                     set _make_sparse_prompt false
                     function _sparse_prompt --on-event=fish_prompt
