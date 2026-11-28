@@ -6,15 +6,15 @@
     services.avahi = {
         enable = lib.mkDefault true;
         nssmdns4 = lib.mkDefault true;
-        publish = let
-            publish = config.services.avahi.publish.enable;
+        settings.publish = let
+            disable-publishing = config.services.avahi.settings.publish.disable-publishing;
         in {
-            enable = lib.mkDefault true;
-            addresses = lib.mkDefault publish;
-            domain = lib.mkDefault publish;
-            hinfo = lib.mkDefault publish;
-            userServices = lib.mkDefault publish;
-            workstation = lib.mkDefault publish;
+            disable-publishing = lib.mkDefault false;
+            disable-user-service-publishing = lib.mkDefault disable-publishing;
+            publish-addresses = lib.mkDefault (!disable-publishing);
+            publish-domain = lib.mkDefault (!disable-publishing);
+            publish-hinfo = lib.mkDefault (!disable-publishing);
+            publish-workstation = lib.mkDefault (!disable-publishing);
         };
     };
 }
