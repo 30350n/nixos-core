@@ -40,7 +40,6 @@
 
         environment.systemPackages = with pkgs; [
             alejandra
-            jujutsu
             nixos-core.configure
             nixos-core.rebuild
 
