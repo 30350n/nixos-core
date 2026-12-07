@@ -1,5 +1,5 @@
 ''
-    set tide_left_prompt_items ssh vm pwd jj newline character
+    set tide_left_prompt_items ssh_vm pwd jj newline character
     set tide_right_prompt_items cmd_duration status direnv docker nix_shell python rustc \
         sub_shell
 
@@ -51,7 +51,8 @@
     set tide_nix_shell_bg_color normal
 
     set tide_ssh_icon "󰢹 " # nf-md-remote_desktop
-    set tide_ssh_color --bold brcyan
+    set tide_vm_icon "󰆧 " # nf-md-cube_outline
+    set tide_ssh_vm_color --bold brcyan
 
     set tide_status_display 2
     set tide_status_icon " " # nf-md-check_bold
@@ -74,25 +75,21 @@
     set tide_rustc_icon  # nf-seti-rust
     set tide_rustc_color red
     set tide_rustc_bg_color normal
-
-    set tide_vm_icon "󰆧 " # nf-md-cube_outline
-    set tide_vm_color --bold brcyan
 ''
 + ''
-    function _tide_item_ssh
-        if not set -q SSH_CONNECTION
+    function _tide_item_ssh_vm
+        set -l _icons
+        if set -q SSH_CONNECTION
+            set -a _icons $tide_ssh_icon
+        end
+        if type -q systemd-detect-virt; and systemd-detect-virt -q
+            set -a _icons $tide_vm_icon
+        end
+        if test (count $_icons) -eq 0
             return 0
         end
 
-        _tide_print_item ssh (set_color $tide_ssh_color)$tide_ssh_icon (hostname) (set_color normal)
-    end
-
-    function _tide_item_vm
-        if not type -q systemd-detect-virt; or not systemd-detect-virt -q
-            return 0
-        end
-
-        _tide_print_item vm (set_color $tide_vm_color)$tide_vm_icon (hostname) (set_color normal)
+        _tide_print_item ssh_vm (set_color $tide_ssh_vm_color)$_icons (hostname) (set_color normal)
     end
 ''
 + (let
