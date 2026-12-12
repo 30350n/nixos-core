@@ -20,7 +20,7 @@ fi
 # use jj show to check if REVISION resolved to more than one revision
 jj show "$REVISION" > /dev/null 2>&1 || jj show "$REVISION" || exit 0
 
-JJ_NAME="$(
+JJ_USER="$(
     jj log --template "author.name()" -r "$REVISION" | head -n 1 | sed -E 's/^\S*\s+(\S*)/\1/'
 )"
 JJ_EMAIL="$(
@@ -33,8 +33,8 @@ JJ_TIMESTAMP="$(
 
 echo "setting commit timestamp to: $JJ_TIMESTAMP"
 (
-    export JJ_NAME
+    export JJ_USER
     export JJ_EMAIL
     export JJ_TIMESTAMP
-    jj describe --reset-author --no-edit --quiet "$REVISION"
+    jj metaedit --update-author --force-rewrite --quiet "$REVISION"
 )
